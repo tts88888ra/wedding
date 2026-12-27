@@ -213,6 +213,21 @@
       display: block;
     }
 
+    /* RSVP */
+    .rsvp-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 26px 20px;
+    }
+    .rsvp-desc {
+      font-family: 'Noto Sans KR', sans-serif;
+      font-size: 13px;
+      color: #5b5248;
+      line-height: 1.85;
+      margin-bottom: 20px;
+    }
+
     /* Location */
     .venue-name {
       font-size: 17px;
@@ -264,6 +279,8 @@
       background: var(--accent);
       color: #fff;
       border-color: var(--accent);
+      font-weight: 500;
+      padding: 13px 16px;
     }
     .btn-primary:active { background: var(--accent-dark); }
 
@@ -361,7 +378,6 @@
       <div class="hero-date">2027 . 03 . 20 . SAT . AM 11:50</div>
       <div class="hero-names">마석준 <span>&hearts;</span> 허지연</div>
       <div class="hero-photo">
-        <!-- 메인 사진 파일명을 main.jpg 로 맞춰 같은 폴더에 넣으세요 -->
         <img src="main.jpg" alt="웨딩 메인 사진" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
         <div class="photo-placeholder" style="display:none;">
           같은 폴더에 <b>main.jpg</b> 파일을 넣으면<br/>여기에 메인 웨딩 사진이 표시됩니다.
@@ -410,7 +426,22 @@
       <div class="dday-text" id="ddayText">석준 ♥ 지연의 결혼식이 <b>...</b> 남았습니다.</div>
     </section>
 
-    <!-- 4. Gallery -->
+    <!-- 4. RSVP -->
+    <section>
+      <div class="eyebrow">RSVP</div>
+      <h2>참석 여부 안내</h2>
+      <div class="rsvp-card">
+        <div class="rsvp-desc">
+          귀한 걸음 해 주시는 소중한 분들을<br/>
+          한 분 한 분 정성껏 모시고자 합니다.<br/><br/>
+          바쁘시겠지만 아래 버튼을 눌러<br/>
+          참석 여부를 알려주시면 감사하겠습니다.
+        </div>
+        <a class="btn btn-primary" style="width:100%;" target="_blank" rel="noopener" href="https://forms.gle/rcnzaKHE9matgvZs7">참석 여부 전달하기</a>
+      </div>
+    </section>
+
+    <!-- 5. Gallery -->
     <section>
       <div class="eyebrow">Gallery</div>
       <h2>우리의 순간들</h2>
@@ -422,7 +453,7 @@
       </div>
     </section>
 
-    <!-- 5. Location -->
+    <!-- 6. Location -->
     <section>
       <div class="eyebrow">Location</div>
       <h2>오시는 길</h2>
@@ -443,7 +474,7 @@
       </div>
     </section>
 
-    <!-- 6. Accounts -->
+    <!-- 7. Accounts -->
     <section>
       <div class="eyebrow">Account</div>
       <h2>마음 전하실 곳</h2>
