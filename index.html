@@ -35,6 +35,45 @@
       min-height: 100vh;
       box-shadow: 0 0 30px rgba(0, 0, 0, 0.08);
       overflow-x: hidden;
+      position: relative;
+    }
+
+    /* BGM Floating Button */
+    .bgm-btn {
+      position: fixed;
+      top: 16px;
+      right: calc(50% - 215px + 16px);
+      z-index: 1000;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid var(--line);
+      background: rgba(255, 253, 249, 0.9);
+      backdrop-filter: blur(6px);
+      color: var(--accent-dark);
+      font-size: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+    @media (max-width: 430px) {
+      .bgm-btn {
+        right: 16px;
+      }
+    }
+    .bgm-btn.playing {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+      animation: pulse 2.2s infinite;
+    }
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(184, 155, 114, 0.45); }
+      70% { box-shadow: 0 0 0 8px rgba(184, 155, 114, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(184, 155, 114, 0); }
     }
 
     section {
@@ -372,6 +411,10 @@
   </style>
 </head>
 <body>
+  <!-- BGM Audio & Floating Button -->
+  <audio id="bgmAudio" src="bgm.mp3" loop preload="auto"></audio>
+  <button id="bgmBtn" class="bgm-btn" aria-label="배경음악 재생/일시정지" title="배경음악 재생/일시정지">♫</button>
+
   <div class="app">
     <!-- 1. Hero -->
     <section class="hero">
@@ -560,6 +603,49 @@
     function toggleAcc(btn) {
       btn.parentElement.classList.toggle('open');
     }
+
+    // BGM Control
+    (function initBgm() {
+      const audio = document.getElementById('bgmAudio');
+      const btn = document.getElementById('bgmBtn');
+      let startedByInteraction = false;
+
+      function updateBtn(isPlaying) {
+        if (isPlaying) {
+          btn.classList.add('playing');
+          btn.textContent = '♪';
+        } else {
+          btn.classList.remove('playing');
+          btn.textContent = '♫';
+        }
+      }
+
+      btn.addEventListener('click', function(e) {
+        e.stopPropagation();
+        startedByInteraction = true;
+        if (audio.paused) {
+          audio.play().then(() => {
+            updateBtn(true);
+            showToast('배경음악이 재생됩니다.');
+          }).catch(() => {
+            showToast('bgm.mp3 파일을 같은 폴더에 넣어주세요.');
+          });
+        } else {
+          audio.pause();
+          updateBtn(false);
+          showToast('배경음악이 일시정지되었습니다.');
+        }
+      });
+
+      // Attempt gentle auto-play on first touch/click anywhere (mobile browser policy)
+      document.addEventListener('click', function firstPlay() {
+        if (!startedByInteraction && audio.paused) {
+          startedByInteraction = true;
+          audio.play().then(() => updateBtn(true)).catch(() => {});
+        }
+        document.removeEventListener('click', firstPlay);
+      }, { once: true });
+    })();
 
     (function updateDday() {
       const target = new Date('2027-03-20T11:50:00+09:00');
