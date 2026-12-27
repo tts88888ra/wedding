@@ -408,6 +408,21 @@
       opacity: 1;
       transform: translateX(-50%) translateY(0);
     }
+
+    /* BGM Hint */
+    .bgm-hint {
+      font-family: 'Noto Sans KR', sans-serif;
+      font-size: 11px;
+      color: var(--muted);
+      letter-spacing: 0.02em;
+      margin-bottom: 14px;
+      opacity: 0.85;
+      transition: opacity 0.4s ease;
+    }
+    .bgm-hint.hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
   </style>
 </head>
 <body>
@@ -418,6 +433,7 @@
   <div class="app">
     <!-- 1. Hero -->
     <section class="hero">
+      <div class="bgm-hint" id="bgmHint">화면을 터치하면 배경음악이 재생됩니다 ♪</div>
       <div class="hero-date">2027 . 03 . 20 . SAT . AM 11:50</div>
       <div class="hero-names">마석준 <span>&hearts;</span> 허지연</div>
       <div class="hero-photo">
@@ -610,10 +626,12 @@
       const btn = document.getElementById('bgmBtn');
       let startedByInteraction = false;
 
+      const hint = document.getElementById('bgmHint');
       function updateBtn(isPlaying) {
         if (isPlaying) {
           btn.classList.add('playing');
           btn.textContent = '♪';
+          if (hint) hint.classList.add('hidden');
         } else {
           btn.classList.remove('playing');
           btn.textContent = '♫';
